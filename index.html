@@ -124,7 +124,7 @@ input[readonly]{background:#eef0f4;color:var(--mut)}
 /* Projeto de uso EXCLUSIVAMENTE EDUCACIONAL: atividade prática de desenvolvimento
   mobile de instituição de ensino (reprodução acadêmica de um aplicativo). Não é um produto
   oficial, não se conecta a sistemas, contas ou dados reais da instituição e a carteirinha
-  gerada NÃO é um documento válido. Todos os dados usados devem ser de teste. */
+  gerada NÃO é um  válido. Todos os dados usados devem ser de teste. */
 
 const K={users:"aa_users",sess:"aa_session"};
 const $=s=>document.querySelector(s);
@@ -154,17 +154,17 @@ function render(){
 }
 const hdr=(t,back,right)=>back?`<div class="top"><button class="bk" onclick="nav('${back}')" aria-label="Voltar">‹</button><h1>${t}</h1>${right||'<span class="sp"></span>'}</div>`:`<div class="top"><button class="tl" onclick="tm()" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span class="lg or" role="img" aria-label="Anhanguera"></span><button class="bell" onclick="fora()" aria-label="Notificações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"/></svg></button></div>`;
 const fora=()=>nav("instabilidade");
-// Menu da carteirinha: "Gerar novo documento" emite nova validade (DEZ do ano atual até JUL do ano seguinte)
+// Menu da carteirinha: "Gerar novo " emite nova validade (DEZ do ano atual até JUL do ano seguinte)
 const cm=()=>{const m=$("#cmn");if(m)m.hidden=!m.hidden};
 const novoDoc=async()=>{
   if($("#gen"))return;const mn=$("#cmn");if(mn)mn.hidden=true;
-  // Tela de carregamento: fundo desfocado + indicador giratório enquanto o documento é "emitido"
+  // Tela de carregamento: fundo desfocado + indicador giratório enquanto o  é "emitido"
   const o=document.createElement("div");o.id="gen";o.className="gen";o.setAttribute("role","status");
-  o.innerHTML='<div class="spn"></div><b>Gerando novo documento…</b>';document.body.appendChild(o);
+  o.innerHTML='<div class="spn"></div><b>Gerando novo …</b>';document.body.appendChild(o);
   await new Promise(r=>setTimeout(r,1800));
   const us=load(),i=us.findIndex(x=>x.usuario===getSess());
   if(i>=0){const y=new Date().getFullYear();us[i]={...us[i],validade:`DEZ de ${y} a JUL de ${y+1}`};save(us);
-    vCart($("#app"),us[i]);$(".id").classList.add("nw");$("#cst").textContent="Novo documento gerado."}
+    vCart($("#app"),us[i]);$(".id").classList.add("nw");$("#cst").textContent="Novo  gerado."}
   o.classList.add("out");setTimeout(()=>o.remove(),300)};
 const tm=()=>{const m=$("#mn");if(m)m.hidden=!m.hidden};
 
@@ -231,7 +231,7 @@ function vHome(A,u){
   <button class="lk" onclick="nav('curso')">Exibir todas as disciplinas ›</button>
   <h2 class="sec">Serviços do aluno</h2>
   ${ac("curso","Curso","Veja matrícula, detalhes do curso, encontros e seu progresso acadêmico.","curso","Acessar curso")}
-  ${ac("sec","Secretaria","Documentos, histórico, financeiro e atendimento em um só lugar.","secretaria","Acessar secretaria")}
+  ${ac("sec","Secretaria","s, histórico, financeiro e atendimento em um só lugar.","secretaria","Acessar secretaria")}
   ${ac("per","Perfil","Consulte e edite seus dados pessoais e acadêmicos.","perfil","Ver perfil")}
   ${ac("car","Carteirinha Digital","Sua identificação estudantil sempre à mão, com seus dados e foto.","carteirinha","Abrir carteirinha")}
   </div>`;
@@ -249,21 +249,20 @@ function vCurso(A,u){
 }
 function vSec(A){
   // Itens ainda não desenvolvidos: exibem o aviso de indisponibilidade (apenas demonstração).
-  const it=[["Declaração de matrícula","Solicitar documento"],["Histórico escolar","Consultar"],["Financeiro","Mensalidades e boletos"],["Calendário acadêmico","Datas importantes"],["Atendimento","Fale com a secretaria"]];
+  const it=[["Declaração de matrícula","Solicitar "],["Histórico escolar","Consultar"],["Financeiro","Mensalidades e boletos"],["Calendário acadêmico","Datas importantes"],["Atendimento","Fale com a secretaria"]];
   A.innerHTML=`${hdr("Secretaria","inicio")}<div class="wrap"><div class="card">${it.map(x=>`<button class="item sc" onclick="fora()"><div><b>${x[0]}</b><span>${x[1]}</span></div><span class="ch" aria-hidden="true">›</span></button>`).join("")}</div></div>`;
 }
 function vCart(A,u){
   const m=new Date().getMonth(),yr=new Date().getFullYear(),val=u.validade||(m<6?`JAN a JUL de ${yr}`:`AGO a DEZ de ${yr}`);
   const cu=(/^(análise|estética)/i.test(u.curso)?"Superior de Tecnologia em ":"")+u.curso;
-  A.innerHTML=`${hdr("Carteirinha Digital","inicio",'<button class="tl" onclick="cm()" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>')}<div class="mn" id="cmn" hidden><button onclick="novoDoc()">Gerar novo documento</button></div><div class="wrap"><div class="idw"><div class="id">
+  A.innerHTML=`${hdr("Carteirinha Digital","inicio",'<button class="tl" onclick="cm()" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>')}<div class="mn" id="cmn" hidden><button onclick="novoDoc()">Gerar novo </button></div><div class="wrap"><div class="idw"><div class="id">
   <svg class="curve" viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true"><path d="M-2 122 C 22 100 33 14 56 14 C 76 14 90 34 102 48" fill="none" stroke="#ffc21a" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
   <span class="lg" role="img" aria-label="Anhanguera"></span>
   <div class="vt">ESTE CARTÃO É <b>PESSOAL E INTRANSFERÍVEL</b></div>
   <img class="ph" src="${u.foto||PH}" alt="Foto de ${esc(u.nome)}">
   <div class="tx"><div class="nm">${esc(u.nome.split(" ")[0])}</div>
   <div style="text-transform:uppercase">${esc(u.nome)}<br><b>RA</b> ${esc(u.ra)}<br>${esc(cu)}</div>
-  <div class="sm"><b>CPF</b> ${esc(u.cpf)}<br><b>MODALIDADE</b> ${esc(u.modalidade.toUpperCase())}<br><b>VALIDADE</b> ${val}</div></div>
-  <div class="dm">DOCUMENTO INVÁLIDO · USO DEMONSTRATIVO</div></div></div><div class="msg s" id="cst" role="status" style="text-align:center"></div>
+  <div class="sm"><b>CPF</b> ${esc(u.cpf)}<br><b>MODALIDADE</b> ${esc(u.modalidade.toUpperCase())}<br><b>VALIDADE</b> ${val}</div></div></div><div class="msg s" id="cst" role="status" style="text-align:center"></div>
   </div>`;
 }
 function vPerfil(A,u){
