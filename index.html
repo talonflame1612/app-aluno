@@ -124,7 +124,7 @@ input[readonly]{background:#eef0f4;color:var(--mut)}
 /* Projeto de uso EXCLUSIVAMENTE EDUCACIONAL: atividade prática de desenvolvimento
   mobile de instituição de ensino (reprodução acadêmica de um aplicativo). Não é um produto
   oficial, não se conecta a sistemas, contas ou dados reais da instituição e a carteirinha
-  gerada NÃO é um  válido. Todos os dados usados devem ser de teste. */
+  gerada NÃO é um documento válido. Todos os dados usados devem ser de teste. */
 
 const K={users:"aa_users",sess:"aa_session"};
 const $=s=>document.querySelector(s);
@@ -154,17 +154,17 @@ function render(){
 }
 const hdr=(t,back,right)=>back?`<div class="top"><button class="bk" onclick="nav('${back}')" aria-label="Voltar">‹</button><h1>${t}</h1>${right||'<span class="sp"></span>'}</div>`:`<div class="top"><button class="tl" onclick="tm()" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span class="lg or" role="img" aria-label="Anhanguera"></span><button class="bell" onclick="fora()" aria-label="Notificações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"/></svg></button></div>`;
 const fora=()=>nav("instabilidade");
-// Menu da carteirinha: "Gerar novo " emite nova validade (DEZ do ano atual até JUL do ano seguinte)
+// Menu da carteirinha: "Gerar novo documento" emite nova validade (DEZ do ano atual até JUL do ano seguinte)
 const cm=()=>{const m=$("#cmn");if(m)m.hidden=!m.hidden};
 const novoDoc=async()=>{
   if($("#gen"))return;const mn=$("#cmn");if(mn)mn.hidden=true;
-  // Tela de carregamento: fundo desfocado + indicador giratório enquanto o  é "emitido"
+  // Tela de carregamento: fundo desfocado + indicador giratório enquanto o documento é "emitido"
   const o=document.createElement("div");o.id="gen";o.className="gen";o.setAttribute("role","status");
-  o.innerHTML='<div class="spn"></div><b>Gerando novo …</b>';document.body.appendChild(o);
+  o.innerHTML='<div class="spn"></div><b>Gerando novo documento…</b>';document.body.appendChild(o);
   await new Promise(r=>setTimeout(r,1800));
   const us=load(),i=us.findIndex(x=>x.usuario===getSess());
   if(i>=0){const y=new Date().getFullYear();us[i]={...us[i],validade:`DEZ de ${y} a JUL de ${y+1}`};save(us);
-    vCart($("#app"),us[i]);$(".id").classList.add("nw");$("#cst").textContent="Novo  gerado."}
+    vCart($("#app"),us[i]);$(".id").classList.add("nw");$("#cst").textContent="Novo documento gerado."}
   o.classList.add("out");setTimeout(()=>o.remove(),300)};
 const tm=()=>{const m=$("#mn");if(m)m.hidden=!m.hidden};
 
@@ -231,7 +231,7 @@ function vHome(A,u){
   <button class="lk" onclick="nav('curso')">Exibir todas as disciplinas ›</button>
   <h2 class="sec">Serviços do aluno</h2>
   ${ac("curso","Curso","Veja matrícula, detalhes do curso, encontros e seu progresso acadêmico.","curso","Acessar curso")}
-  ${ac("sec","Secretaria","s, histórico, financeiro e atendimento em um só lugar.","secretaria","Acessar secretaria")}
+  ${ac("sec","Secretaria","Documentos, histórico, financeiro e atendimento em um só lugar.","secretaria","Acessar secretaria")}
   ${ac("per","Perfil","Consulte e edite seus dados pessoais e acadêmicos.","perfil","Ver perfil")}
   ${ac("car","Carteirinha Digital","Sua identificação estudantil sempre à mão, com seus dados e foto.","carteirinha","Abrir carteirinha")}
   </div>`;
@@ -249,20 +249,21 @@ function vCurso(A,u){
 }
 function vSec(A){
   // Itens ainda não desenvolvidos: exibem o aviso de indisponibilidade (apenas demonstração).
-  const it=[["Declaração de matrícula","Solicitar "],["Histórico escolar","Consultar"],["Financeiro","Mensalidades e boletos"],["Calendário acadêmico","Datas importantes"],["Atendimento","Fale com a secretaria"]];
+  const it=[["Declaração de matrícula","Solicitar documento"],["Histórico escolar","Consultar"],["Financeiro","Mensalidades e boletos"],["Calendário acadêmico","Datas importantes"],["Atendimento","Fale com a secretaria"]];
   A.innerHTML=`${hdr("Secretaria","inicio")}<div class="wrap"><div class="card">${it.map(x=>`<button class="item sc" onclick="fora()"><div><b>${x[0]}</b><span>${x[1]}</span></div><span class="ch" aria-hidden="true">›</span></button>`).join("")}</div></div>`;
 }
 function vCart(A,u){
   const m=new Date().getMonth(),yr=new Date().getFullYear(),val=u.validade||(m<6?`JAN a JUL de ${yr}`:`AGO a DEZ de ${yr}`);
   const cu=(/^(análise|estética)/i.test(u.curso)?"Superior de Tecnologia em ":"")+u.curso;
-  A.innerHTML=`${hdr("Carteirinha Digital","inicio",'<button class="tl" onclick="cm()" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>')}<div class="mn" id="cmn" hidden><button onclick="novoDoc()">Gerar novo </button></div><div class="wrap"><div class="idw"><div class="id">
+  A.innerHTML=`${hdr("Carteirinha Digital","inicio",'<button class="tl" onclick="cm()" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>')}<div class="mn" id="cmn" hidden><button onclick="novoDoc()">Gerar novo documento</button></div><div class="wrap"><div class="idw"><div class="id">
   <svg class="curve" viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true"><path d="M-2 122 C 22 100 33 14 56 14 C 76 14 90 34 102 48" fill="none" stroke="#ffc21a" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
   <span class="lg" role="img" aria-label="Anhanguera"></span>
   <div class="vt">ESTE CARTÃO É <b>PESSOAL E INTRANSFERÍVEL</b></div>
   <img class="ph" src="${u.foto||PH}" alt="Foto de ${esc(u.nome)}">
   <div class="tx"><div class="nm">${esc(u.nome.split(" ")[0])}</div>
   <div style="text-transform:uppercase">${esc(u.nome)}<br><b>RA</b> ${esc(u.ra)}<br>${esc(cu)}</div>
-  <div class="sm"><b>CPF</b> ${esc(u.cpf)}<br><b>MODALIDADE</b> ${esc(u.modalidade.toUpperCase())}<br><b>VALIDADE</b> ${val}</div></div></div><div class="msg s" id="cst" role="status" style="text-align:center"></div>
+  <div class="sm"><b>CPF</b> ${esc(u.cpf)}<br><b>MODALIDADE</b> ${esc(u.modalidade.toUpperCase())}<br><b>VALIDADE</b> ${val}</div></div>
+  <div class="dm">DOCUMENTO INVÁLIDO · USO DEMONSTRATIVO</div></div></div><div class="msg s" id="cst" role="status" style="text-align:center"></div>
   </div>`;
 }
 function vPerfil(A,u){
@@ -294,14 +295,21 @@ function vEdit(A,u){
     const us=load();if(us.some(x=>x.usuario!==u.usuario&&x.email.toLowerCase()===e.toLowerCase()))return $("#m").textContent="E-mail já usado por outro aluno.";
     const i=us.findIndex(x=>x.usuario===u.usuario);us[i]={...u,nome:n,email:e,ra,curso:$("#cu").value,modalidade:$("#mo").value,foto};save(us);nav("perfil")};
 }
-// Contas de teste do grupo (dados fictícios, uso educacional). Senhas guardadas apenas como hash SHA-256.
-// Cada conta é criada no aparelho apenas se o usuário ainda não existir.
-const SEED=[{"nome": "Eduardo Lucas do Nascimento Alves de Deus", "email": "eduardo@exemplo.com", "cpf": "018.924.396-11", "ra": "25988000", "curso": "Análise e Desenvolvimento de Sistemas", "modalidade": "EAD (100% online)", "usuario": "eduardo", "foto": "", "senha": "782a83c07325585f9363c56a97e04996d0fedf43cd1f30f0de1ee578c2ad90f5"}, {"nome": "Roseli do Nascimento", "email": "roseli@exemplo.com", "cpf": "004.890.026-50", "ra": "52880483", "curso": "Enfermagem", "modalidade": "Semipresencial", "usuario": "roseli", "foto": "", "senha": "782a83c07325585f9363c56a97e04996d0fedf43cd1f30f0de1ee578c2ad90f5"}, {"nome": "Ana Carolina do Nascimento Silva", "email": "anacarolina@exemplo.com", "cpf": "019.068.236-18", "ra": "77446522", "curso": "Administração", "modalidade": "Presencial", "usuario": "anacarolina", "foto": "", "senha": "782a83c07325585f9363c56a97e04996d0fedf43cd1f30f0de1ee578c2ad90f5"}, {"nome": "Maiara Rodrigues", "email": "maiara@exemplo.com", "cpf": "179.859.876-06", "ra": "78695681", "curso": "Análise e Desenvolvimento de Sistemas", "modalidade": "EAD (100% online)", "usuario": "maiara", "foto": "", "senha": "782a83c07325585f9363c56a97e04996d0fedf43cd1f30f0de1ee578c2ad90f5"}, {"nome": "Anny Ellize Evangelista Machado", "email": "anny@exemplo.com", "cpf": "164.546.826-76", "ra": "96865468", "curso": "Estética e Cosmética", "modalidade": "Presencial", "usuario": "anny", "foto": "", "senha": "782a83c07325585f9363c56a97e04996d0fedf43cd1f30f0de1ee578c2ad90f5"}, {"nome": "Juan dos Santos Cavalieri", "email": "juan@exemplo.com", "cpf": "165.438.876-99", "ra": "23775684", "curso": "Análise e Desenvolvimento de Sistemas", "modalidade": "EAD (100% online)", "usuario": "juan", "foto": "", "senha": "782a83c07325585f9363c56a97e04996d0fedf43cd1f30f0de1ee578c2ad90f5"}, {"nome": "Luan Daniel da Silva Santos", "email": "luan@exemplo.com", "cpf": "706.253.966-00", "ra": "39968745", "curso": "História (Licenciatura)", "modalidade": "EAD (100% online)", "usuario": "luan", "foto": "", "senha": "782a83c07325585f9363c56a97e04996d0fedf43cd1f30f0de1ee578c2ad90f5"}, {"nome": "Luiz Henrique Evangelista", "email": "luiz@exemplo.com", "cpf": "146.179.246-04", "ra": "90668968", "curso": "Análise e Desenvolvimento de Sistemas", "modalidade": "Semipresencial", "usuario": "luiz", "foto": "", "senha": "782a83c07325585f9363c56a97e04996d0fedf43cd1f30f0de1ee578c2ad90f5"}];
-function seed(){const us=load();let ch=false;SEED.forEach(x=>{const u=us.find(v=>v.usuario===x.usuario);
-  if(!u){us.push({...x});ch=true}
-  else if(u.cpf.startsWith("000.000.00")){u.cpf=x.cpf;ch=true}}); // atualiza contas criadas antes com CPF provisório
-  if(ch)save(us)}
-window.addEventListener("hashchange",render);seed();render();
+// Remove, uma única vez, as contas de demonstração que versões anteriores
+// criavam automaticamente neste aparelho. Depois disso, novos cadastros
+// podem utilizar os mesmos nomes de usuário, e-mail e documentos fictícios.
+const MIGRACAO_CONTAS_DEMO="aa_demo_accounts_removed_v1";
+const USUARIOS_DEMO_ANTIGOS=["eduardo","roseli","anacarolina","maiara","anny","juan","luan","luiz"];
+function removerContasDemoAntigas(){
+  if(localStorage.getItem(MIGRACAO_CONTAS_DEMO)==="1")return;
+  const sessao=getSess();
+  const contas=load();
+  save(contas.filter(u=>!USUARIOS_DEMO_ANTIGOS.includes(String(u.usuario||"").toLowerCase())));
+  if(USUARIOS_DEMO_ANTIGOS.includes(String(sessao||"").toLowerCase()))setSess(null);
+  localStorage.setItem(MIGRACAO_CONTAS_DEMO,"1");
+}
+removerContasDemoAntigas();
+window.addEventListener("hashchange",render);render();
 </script>
 <script>
 /* Registra o service worker (permite instalar o app e usá-lo sem internet). */
