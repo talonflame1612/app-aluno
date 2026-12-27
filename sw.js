@@ -1,6 +1,6 @@
 /* Service worker: guarda os arquivos no aparelho para o app abrir sem internet.
    Ao atualizar o index.html, troque o número da versão abaixo (v1 -> v2) para forçar a atualização. */
-const CACHE="area-aluno-v1";
+const CACHE="area-aluno-v3";
 const ARQUIVOS=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ARQUIVOS)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
